@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "GSC Ligne Horizontale",
+  "version": "1.0",
+  "description": "Ajoute une ligne horizontale de référence sur les graphiques Google Search Console",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://search.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://search.google.com/search-console/*",
+        "https://search.google.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

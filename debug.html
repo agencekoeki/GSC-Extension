@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Extension GSC</title>
+    <style>
+        body {
+            font-family: 'Google Sans', Roboto, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #4285f4;
+            margin-bottom: 30px;
+        }
+        .test-chart {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(to bottom, #e3f2fd 0%, white 100%);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+        .status {
+            padding: 15px;
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .error {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+        button {
+            background: #4285f4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #3367d6;
+        }
+        .instructions {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Page de Test - Extension GSC Ligne Horizontale</h1>
+        
+        <div class="status" id="status">
+            Chargement du test...
+        </div>
+        
+        <h2>Graphique de test</h2>
+        <p>Survolez le graphique ci-dessous pour tester l'extension :</p>
+        
+        <div class="test-chart">
+            <canvas id="testCanvas"></canvas>
+        </div>
+        
+        <div style="text-align: center;">
+            <button onclick="testExtension()">🔍 Tester l'extension</button>
+            <button onclick="drawChart()">📊 Redessiner le graphique</button>
+            <button onclick="location.reload()">🔄 Rafraîchir</button>
+        </div>
+        
+        <div class="instructions">
+            <h3>Instructions de débogage :</h3>
+            <ol>
+                <li>Ouvrez cette page dans Chrome avec l'extension installée</li>
+                <li>Ouvrez la console (F12) pour voir les messages de debug</li>
+                <li>Survolez le graphique - vous devriez voir la ligne rouge</li>
+                <li>Si ça fonctionne ici mais pas sur GSC, le problème vient des sélecteurs</li>
+                <li>Appuyez sur <code>H</code> pour activer/désactiver la ligne</li>
+            </ol>
+        </div>
+        
+        <div id="debug-output" style="margin-top: 20px; padding: 15px; background: #f5f5f5; border-radius: 5px; font-family: monospace; font-size: 12px;"></div>
+    </div>
+    
+    <script>
+        // Dessiner un graphique simple
+        function drawChart() {
+            const canvas = document.getElementById('testCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Adapter la taille
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            // Effacer
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Dessiner des lignes de grille
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            
+            for (let i = 0; i <= 10; i++) {
+                const y = (canvas.height / 10) * i;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+            
+            // Dessiner une courbe
+            ctx.strokeStyle = '#4285f4';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            for (let x = 0; x < canvas.width; x++) {
+                const y = canvas.height / 2 + Math.sin(x * 0.02) * 50 + Math.random() * 20;
+                if (x === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.stroke();
+            
+            // Dessiner une deuxième courbe
+            ctx.strokeStyle = '#ea4335';
+            ctx.beginPath();
+            for (let x = 0; x < canvas.width; x++) {
+                const y = canvas.height / 2 + Math.cos(x * 0.015) * 40 + Math.random() * 15;
+                if (x === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.stroke();
+            
+            updateStatus('✅ Graphique dessiné', false);
+        }
+        
+        // Tester si l'extension est chargée
+        function testExtension() {
+            const debugOutput = document.getElementById('debug-output');
+            let output = '<strong>Résultats du test :</strong><br>';
+            
+            // Vérifier les éléments de l'extension
+            const horizontalLine = document.getElementById('gsc-horizontal-line');
+            const valueDisplay = document.getElementById('gsc-value-display');
+            
+            if (horizontalLine) {
+                output += '✅ Ligne horizontale trouvée<br>';
+                console.log('Ligne horizontale:', horizontalLine);
+            } else {
+                output += '❌ Ligne horizontale NON trouvée<br>';
+            }
+            
+            if (valueDisplay) {
+                output += '✅ Affichage de valeur trouvé<br>';
+                console.log('Affichage valeur:', valueDisplay);
+            } else {
+                output += '❌ Affichage de valeur NON trouvé<br>';
+            }
+            
+            // Vérifier le canvas
+            const canvas = document.getElementById('testCanvas');
+            if (canvas) {
+                output += `✅ Canvas trouvé (${canvas.width}x${canvas.height})<br>`;
+            }
+            
+            // Simuler un mouvement de souris
+            if (canvas && horizontalLine) {
+                const rect = canvas.getBoundingClientRect();
+                const event = new MouseEvent('mousemove', {
+                    clientX: rect.left + rect.width / 2,
+                    clientY: rect.top + rect.height / 2
+                });
+                document.dispatchEvent(event);
+                
+                setTimeout(() => {
+                    if (horizontalLine.style.display !== 'none') {
+                        output += '✅ La ligne réagit au mouvement de souris<br>';
+                    } else {
+                        output += '⚠️ La ligne ne s\'affiche pas<br>';
+                    }
+                    debugOutput.innerHTML = output;
+                }, 100);
+            }
+            
+            debugOutput.innerHTML = output;
+        }
+        
+        function updateStatus(message, isError = false) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = isError ? 'status error' : 'status';
+        }
+        
+        // Initialisation
+        window.addEventListener('load', () => {
+            drawChart();
+            
+            // Test automatique après 2 secondes
+            setTimeout(() => {
+                testExtension();
+                console.log('Test automatique effectué');
+            }, 2000);
+        });
+        
+        // Redessiner si la fenêtre change de taille
+        window.addEventListener('resize', drawChart);
+    </script>
+</body>
+</html>

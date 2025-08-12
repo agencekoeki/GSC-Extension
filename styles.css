@@ -1,0 +1,99 @@
+/* Styles additionnels pour l'extension GSC Ligne Horizontale */
+
+.gsc-horizontal-line {
+    transition: top 0.1s ease-out;
+}
+
+.gsc-horizontal-line::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    background: #ff6b6b;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.gsc-horizontal-line::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    background: #ff6b6b;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.gsc-value-display {
+    animation: fadeIn 0.2s ease-out;
+}
+
+.gsc-stats-display {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Style pour mettre en évidence le graphique actif */
+svg:hover {
+    filter: brightness(1.05);
+}
+
+/* Indicateur visuel supplémentaire */
+.gsc-horizontal-line.above-average {
+    background: #4CAF50 !important;
+}
+
+.gsc-horizontal-line.below-average {
+    background: #ff6b6b !important;
+}
+
+/* Amélioration de la lisibilité */
+.gsc-value-display div {
+    line-height: 1.4;
+}
+
+.gsc-stats-display div {
+    line-height: 1.5;
+}
+
+/* Style pour les indicateurs de position */
+.gsc-position-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.gsc-position-indicator.high {
+    background: #4CAF50;
+}
+
+.gsc-position-indicator.low {
+    background: #ff6b6b;
+}

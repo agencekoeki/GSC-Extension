@@ -1,0 +1,15 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fond bleu Google -->
+  <rect width="128" height="128" rx="20" fill="#4285f4"/>
+  
+  <!-- Lignes du graphique -->
+  <rect x="20" y="40" width="88" height="4" fill="white" opacity="0.7"/>
+  <rect x="20" y="62" width="88" height="4" fill="#ff6b6b"/>
+  <rect x="20" y="84" width="88" height="4" fill="white" opacity="0.7"/>
+  
+  <!-- Point de référence -->
+  <circle cx="64" cy="62" r="6" fill="#ffeb3b"/>
+  
+  <!-- Indicateur de position -->
+  <path d="M 108 62 L 118 57 L 118 67 Z" fill="#ffeb3b"/>
+</svg>
