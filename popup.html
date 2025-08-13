@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSC Ligne Horizontale Pro</title>
+    <style>
+        body {
+            width: 320px;
+            min-height: 400px;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .feature-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-desc {
+            font-size: 12px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .status {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .status.disabled {
+            background: rgba(244, 67, 54, 0.2);
+            border-color: rgba(244, 67, 54, 0.5);
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        .instructions h3 {
+            margin: 0 0 10px 0;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .instructions ol {
+            margin: 0;
+            padding-left: 15px;
+        }
+
+        .instructions li {
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 10px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .shortcut {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 GSC Ligne Horizontale Pro</h1>
+        <p>Version 2.0 - Comparaison visuelle avancée</p>
+    </div>
+
+    <div class="content">
+        <div class="status" id="status">
+            🟢 Extension activée
+        </div>
+
+        <div class="feature">
+            <div class="feature-title">
+                🎯 Ligne Horizontale
+            </div>
+            <div class="feature-desc">
+                Suivez votre souris verticalement pour comparer les niveaux de performance visuellement sur les graphiques GSC.
+            </div>
+            <div class="controls">
+                <button class="btn-primary" id="toggleBtn">Activer/Désactiver</button>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-title">
+                📈 Analyse en Temps Réel
+            </div>
+            <div class="feature-desc">
+                Obtenez instantanément le pourcentage de position et le niveau de performance (très haut, haut, bas, très bas).
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-title">
+                ⌨️ Raccourci Clavier
+            </div>
+            <div class="feature-desc">
+                Appuyez sur <span class="shortcut">H</span> pour activer/désactiver rapidement la ligne horizontale.
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>🚀 Comment utiliser :</h3>
+            <ol>
+                <li>Allez sur Google Search Console</li>
+                <li>Ouvrez l'onglet "Performances"</li>
+                <li>Survolez le graphique principal</li>
+                <li>Une ligne horizontale apparaît pour comparer les niveaux</li>
+                <li>Utilisez <span class="shortcut">H</span> pour activer/désactiver</li>
+            </ol>
+        </div>
+
+        <div class="controls">
+            <button class="btn-secondary" id="helpBtn">❓ Aide</button>
+            <button class="btn-secondary" id="reportBtn">🐛 Signaler</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        Développé pour améliorer l'analyse GSC<br>
+        Compatible avec GSC 2024/2025
+    </div>
+
+    <script>
+        // État de l'extension
+        let isEnabled = true;
+
+        // Éléments DOM
+        const status = document.getElementById('status');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const helpBtn = document.getElementById('helpBtn');
+        const reportBtn = document.getElementById('reportBtn');
+
+        // Mettre à jour l'interface
+        function updateUI() {
+            if (isEnabled) {
+                status.textContent = '🟢 Extension activée';
+                status.className = 'status';
+            } else {
+                status.textContent = '🔴 Extension désactivée';
+                status.className = 'status disabled';
+            }
+        }
+
+        // Envoyer un message au script de contenu
+        function sendMessage(action) {
+            chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+                if (tabs[0]) {
+                    chrome.tabs.sendMessage(tabs[0].id, {action: action}, function(response) {
+                        if (chrome.runtime.lastError) {
+                            console.log('Erreur:', chrome.runtime.lastError.message);
+                        }
+                    });
+                }
+            });
+        }
+
+        // Gestionnaires d'événements
+        toggleBtn.addEventListener('click', function() {
+            isEnabled = !isEnabled;
+            updateUI();
+            sendMessage('toggle');
+            
+            // Animation du bouton
+            toggleBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                toggleBtn.style.transform = 'scale(1)';
+            }, 150);
+        });
+
+        helpBtn.addEventListener('click', function() {
+            const helpText = `
+GSC Ligne Horizontale Pro v2.0
+
+Cette extension ajoute une ligne horizontale interactive sur les graphiques de Google Search Console pour vous aider à comparer visuellement les niveaux de performance.
+
+Fonctionnalités :
+• Ligne horizontale qui suit votre souris
+• Affichage du pourcentage de position
+• Indication du niveau (très haut, haut, bas, très bas)
+• Couleurs adaptatives selon le niveau
+• Raccourci clavier 'H' pour activer/désactiver
+
+Compatibilité :
+• Google Search Console 2024/2025
+• Tous les navigateurs Chrome/Edge
+
+Utilisation :
+1. Ouvrez GSC > Performances
+2. Survolez le graphique principal
+3. La ligne horizontale apparaît automatiquement
+4. Utilisez 'H' pour activer/désactiver
+
+Support : Vérifiez que vous êtes bien sur la page Performances de GSC.
+            `;
+            alert(helpText);
+        });
+
+        reportBtn.addEventListener('click', function() {
+            const reportText = `
+Pour signaler un problème :
+
+1. Vérifiez que vous êtes sur search.google.com/search-console
+2. Ouvrez la console développeur (F12)
+3. Cherchez les messages commençant par "GSC Ligne Horizontale"
+4. Notez les erreurs éventuelles
+
+Problèmes courants :
+• Le graphique n'est pas détecté : Actualisez la page
+• La ligne ne s'affiche pas : Vérifiez que l'extension est activée
+• Performance lente : Désactivez temporairement avec 'H'
+
+Version actuelle : 2.0
+Dernière mise à jour : Août 2025
+            `;
+            alert(reportText);
+        });
+
+        // Vérifier l'état au chargement
+        chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+            if (tabs[0] && tabs[0].url.includes('search.google.com/search-console')) {
+                updateUI();
+            } else {
+                status.textContent = '⚠️ Ouvrez Google Search Console';
+                status.className = 'status disabled';
+            }
+        });
+
+        // Animation d'entrée
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                document.body.style.transition = 'all 0.3s ease-out';
+                document.body.style.opacity = '1';
+                document.body.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

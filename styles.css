@@ -1,56 +1,77 @@
-/* Styles additionnels pour l'extension GSC Ligne Horizontale */
+/* GSC Ligne Horizontale Pro - Styles */
 
-.gsc-horizontal-line {
-    transition: top 0.1s ease-out;
+/* Animation d'apparition pour la ligne horizontale */
+#gsc-horizontal-line-pro {
+    transition: all 0.1s cubic-bezier(0.4, 0.0, 0.2, 1);
 }
 
-.gsc-horizontal-line::before {
+/* Points aux extrémités de la ligne */
+#gsc-horizontal-line-pro::before,
+#gsc-horizontal-line-pro::after {
     content: '';
     position: absolute;
-    left: -5px;
-    top: -4px;
-    width: 10px;
-    height: 10px;
-    background: #ff6b6b;
+    top: -3px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+    background: inherit;
+    box-shadow: 0 0 12px rgba(255, 68, 68, 0.8);
+    animation: pulse 2s infinite;
 }
 
-.gsc-horizontal-line::after {
-    content: '';
-    position: absolute;
-    right: -5px;
-    top: -4px;
-    width: 10px;
-    height: 10px;
-    background: #ff6b6b;
-    border-radius: 50%;
-    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+#gsc-horizontal-line-pro::before {
+    left: -4px;
 }
 
-.gsc-value-display {
-    animation: fadeIn 0.2s ease-out;
+#gsc-horizontal-line-pro::after {
+    right: -4px;
 }
 
-.gsc-stats-display {
-    animation: slideIn 0.3s ease-out;
+/* Animation de pulsation */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
 }
 
-@keyframes fadeIn {
+/* Affichage des valeurs avec animation */
+#gsc-value-display-pro {
+    animation: slideInFromRight 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-origin: left center;
+}
+
+@keyframes slideInFromRight {
     from {
         opacity: 0;
-        transform: translateY(5px);
+        transform: translateX(20px) scale(0.95);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateX(0) scale(1);
     }
 }
 
-@keyframes slideIn {
+/* Amélioration visuelle pour les graphiques */
+canvas:hover,
+svg:hover {
+    filter: brightness(1.02);
+    transition: filter 0.2s ease;
+}
+
+/* Style pour les notifications */
+.gsc-notification {
+    animation: notificationSlide 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+@keyframes notificationSlide {
     from {
         opacity: 0;
-        transform: translateX(20px);
+        transform: translateX(100%);
     }
     to {
         opacity: 1;
@@ -58,42 +79,100 @@
     }
 }
 
-/* Style pour mettre en évidence le graphique actif */
-svg:hover {
-    filter: brightness(1.05);
+/* Responsive design pour mobiles */
+@media (max-width: 768px) {
+    #gsc-value-display-pro {
+        font-size: 12px;
+        padding: 8px 12px;
+        min-width: 180px;
+    }
+    
+    #gsc-horizontal-line-pro {
+        height: 3px;
+    }
 }
 
-/* Indicateur visuel supplémentaire */
-.gsc-horizontal-line.above-average {
-    background: #4CAF50 !important;
+/* Mode sombre adaptatif */
+@media (prefers-color-scheme: dark) {
+    #gsc-value-display-pro {
+        background: rgba(48, 49, 52, 0.95);
+        border-color: #5f6368;
+    }
 }
 
-.gsc-horizontal-line.below-average {
-    background: #ff6b6b !important;
+/* Amélioration de l'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    #gsc-horizontal-line-pro,
+    #gsc-value-display-pro,
+    #gsc-horizontal-line-pro::before,
+    #gsc-horizontal-line-pro::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
-/* Amélioration de la lisibilité */
-.gsc-value-display div {
-    line-height: 1.4;
+/* Focus et états pour l'accessibilité */
+#gsc-horizontal-line-pro:focus-visible,
+#gsc-value-display-pro:focus-visible {
+    outline: 2px solid #4285f4;
+    outline-offset: 2px;
 }
 
-.gsc-stats-display div {
-    line-height: 1.5;
+/* Classes utilitaires pour les différents niveaux */
+.gsc-level-very-high {
+    background: linear-gradient(90deg, transparent 0%, #4CAF50 20%, #4CAF50 80%, transparent 100%) !important;
+    box-shadow: 0 0 8px #4CAF5066 !important;
 }
 
-/* Style pour les indicateurs de position */
-.gsc-position-indicator {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
+.gsc-level-high {
+    background: linear-gradient(90deg, transparent 0%, #2196F3 20%, #2196F3 80%, transparent 100%) !important;
+    box-shadow: 0 0 8px #2196F366 !important;
+}
+
+.gsc-level-low {
+    background: linear-gradient(90deg, transparent 0%, #FF9800 20%, #FF9800 80%, transparent 100%) !important;
+    box-shadow: 0 0 8px #FF980066 !important;
+}
+
+.gsc-level-very-low {
+    background: linear-gradient(90deg, transparent 0%, #F44336 20%, #F44336 80%, transparent 100%) !important;
+    box-shadow: 0 0 8px #F4433666 !important;
+}
+
+/* Styles pour les indicateurs de performance */
+.gsc-performance-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.gsc-performance-indicator::before {
+    content: '';
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    margin-right: 5px;
+    background: currentColor;
 }
 
-.gsc-position-indicator.high {
-    background: #4CAF50;
+/* Amélioration du contraste pour la lisibilité */
+#gsc-value-display-pro div {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-.gsc-position-indicator.low {
-    background: #ff6b6b;
+/* Animation subtile pour indiquer l'interactivité */
+@keyframes subtleBounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-2px);
+    }
+    60% {
+        transform: translateY(-1px);
+    }
+}
+
+#gsc-value-display-pro:hover {
+    animation: subtleBounce 0.6s ease-in-out;
 }

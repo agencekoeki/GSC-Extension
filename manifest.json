@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "GSC Ligne Horizontale",
-  "version": "1.0",
-  "description": "Ajoute une ligne horizontale de référence sur les graphiques Google Search Console",
+  "name": "GSC Ligne Horizontale Pro",
+  "version": "2.0",
+  "description": "Ajoute une ligne horizontale de référence interactive sur les graphiques Google Search Console pour comparer les niveaux de performance",
   "permissions": [
     "activeTab"
   ],
@@ -12,18 +12,21 @@
   "content_scripts": [
     {
       "matches": [
-        "https://search.google.com/search-console/*",
-        "https://search.google.com/*"
+        "https://search.google.com/search-console/*"
       ],
       "js": ["content.js"],
       "css": ["styles.css"],
       "run_at": "document_end",
-      "all_frames": true
+      "all_frames": false
     }
   ],
   "icons": {
-    "16": "icon.png",
-    "48": "icon.png",
-    "128": "icon.png"
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GSC Ligne Horizontale Pro"
   }
 }
